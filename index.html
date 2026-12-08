@@ -1,34 +1,184 @@
+
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aventuras Mágicas Kids</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #80d8ff, #e1bee7);
   text-align: center;
+  margin: 0;
   padding: 25px;
+  background: linear-gradient(135deg, #80d8ff, #e1bee7);
+  color: #49356b;
 }
-h1 { color: #673ab7; }
-p { font-size: 19px; }
+
+h1 {
+  color: #673ab7;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 25px auto;
+  box-shadow: 0 4px 12px #8885;
+}
+
 button {
   background: #ff9800;
   color: white;
   border: none;
-  padding: 15px 25px;
+  padding: 14px 20px;
   border-radius: 12px;
-  font-size: 18px;
+  font-size: 17px;
+  margin: 8px;
+  cursor: pointer;
 }
+
+button:hover {
+  background: #f57c00;
+}
+
+.hidden {
+  display: none;
+}
+
+#stars {
+  font-size: 22px;
+  color: #e5a000;
+  font-weight: bold;
+}
+
 </style>
 </head>
+
 <body>
+
 <h1>🌈 Aventuras Mágicas Kids 🦖</h1>
-<p>Bem-vindo ao nosso mundo de aventuras!</p>
-<p>Prepare-se para descobrir tesouros, dinossauros e mistérios mágicos!</p>
-<button onclick="alert('Sua aventura começou! 🚀')">
-Começar aventura
-</button>
+
+<div class="card" id="inicio">
+  <h2>Bem-vindo, aventureiro!</h2>
+  <p>Prepare-se para uma incrível caça ao tesouro!</p>
+  <p>Seu amigo Dino está esperando por você!</p>
+  <h1>🦕</h1>
+  <button onclick="comecar()">Começar aventura 🚀</button>
+</div>
+
+<div class="card hidden" id="jogo">
+  <h2>🦕 Olá! Eu sou o Dino!</h2>
+  <p>Vamos procurar o tesouro mágico?</p>
+  <p id="stars">⭐ Estrelas: 0</p>
+  <h2 id="pergunta"></h2>
+  <div id="respostas"></div>
+  <p id="mensagem"></p>
+  <button id="proximo" class="hidden" onclick="proxima()">Próximo desafio ➡️</button>
+</div>
+
+<div class="card hidden" id="final">
+  <h1>🏆 Parabéns!</h1>
+  <h2>Você encontrou o tesouro mágico!</h2>
+  <h1>💎🎁👑</h1>
+  <p id="resultado"></p>
+  <button onclick="reiniciar()">Jogar novamente 🔄</button>
+</div>
+
+<script>
+
+const desafios = [
+  {
+    pergunta: "Qual destes animais é um dinossauro?",
+    opcoes: ["Leão 🦁", "Tiranossauro 🦖", "Elefante 🐘"],
+    correta: 1
+  },
+  {
+    pergunta: "Quanto é 2 + 3?",
+    opcoes: ["4", "5", "8"],
+    correta: 1
+  },
+  {
+    pergunta: "Qual destes objetos guarda um tesouro?",
+    opcoes: ["Baú 🎁", "Sapato 👟", "Prato 🍽️"],
+    correta: 0
+  }
+];
+
+let fase = 0;
+let estrelas = 0;
+let respondido = false;
+
+function comecar() {
+  document.getElementById("inicio").classList.add("hidden");
+  document.getElementById("jogo").classList.remove("hidden");
+  mostrarDesafio();
+}
+
+function mostrarDesafio() {
+  respondido = false;
+  document.getElementById("mensagem").textContent = "";
+  document.getElementById("proximo").classList.add("hidden");
+
+  const d = desafios[fase];
+  document.getElementById("pergunta").textContent = d.pergunta;
+
+  const area = document.getElementById("respostas");
+  area.innerHTML = "";
+
+  d.opcoes.forEach((opcao, indice) => {
+    const botao = document.createElement("button");
+    botao.textContent = opcao;
+    botao.onclick = () => responder(indice);
+    area.appendChild(botao);
+  });
+}
+
+function responder(indice) {
+  if (respondido) return;
+  respondido = true;
+
+  if (indice === desafios[fase].correta) {
+    estrelas++;
+    document.getElementById("mensagem").textContent =
+      "🎉 Muito bem! Você acertou e ganhou uma estrela!";
+  } else {
+    document.getElementById("mensagem").textContent =
+      "😊 Quase! Vamos aprender juntos e continuar!";
+  }
+
+  document.getElementById("stars").textContent =
+    "⭐ Estrelas: " + estrelas;
+
+  document.getElementById("proximo").classList.remove("hidden");
+}
+
+function proxima() {
+  fase++;
+
+  if (fase >= desafios.length) {
+    document.getElementById("jogo").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+    document.getElementById("resultado").textContent =
+      "Você conquistou " + estrelas + " de 3 estrelas!";
+  } else {
+    mostrarDesafio();
+  }
+}
+
+function reiniciar() {
+  fase = 0;
+  estrelas = 0;
+
+  document.getElementById("final").classList.add("hidden");
+  document.getElementById("inicio").classList.remove("hidden");
+  document.getElementById("stars").textContent = "⭐ Estrelas: 0";
+}
+
+</script>
+
 </body>
 </html>
